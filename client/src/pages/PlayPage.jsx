@@ -11,7 +11,36 @@ import '../styles/play.css';
 
 // The game map is drawn from bundled country outlines (Natural Earth via world-atlas):
 // no place names to read, no tile server, no API key.
-const COUNTRIES = feature(worldTopo, worldTopo.objects.countries);
+// A few countries (Russia, Fiji, the USA's Aleutians) cross the 180° line. Their rings
+// jump from +180 to -180, which Leaflet draws as a stripe across the whole map.
+// Unwrapping each ring keeps it continuous, so it just runs a little past the edge.
+function unwrapRing(ring) {
+  let shift = 0;
+  return ring.map(([lng, lat], i) => {
+    if (i > 0) {
+      const prev = ring[i - 1][0];
+      if (lng - prev > 180) shift -= 360;
+      else if (prev - lng > 180) shift += 360;
+    }
+    return [lng + shift, lat];
+  });
+}
+
+function unwrapGeometry(g) {
+  if (!g) return g;
+  if (g.type === 'Polygon') return { ...g, coordinates: g.coordinates.map(unwrapRing) };
+  if (g.type === 'MultiPolygon') return { ...g, coordinates: g.coordinates.map((poly) => poly.map(unwrapRing)) };
+  return g;
+}
+
+const raw = feature(worldTopo, worldTopo.objects.countries);
+const COUNTRIES = {
+  ...raw,
+  // Antarctica wraps around the pole and has no rinks, so it's left off.
+  features: raw.features
+    .filter((f) => f.properties?.name !== 'Antarctica')
+    .map((f) => ({ ...f, geometry: unwrapGeometry(f.geometry) })),
+};
 const LAND_STYLE = { color: '#b9b2a3', weight: 0.8, fillColor: '#fffdf8', fillOpacity: 1 };
 const ATTR = 'Country outlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a>';
 
