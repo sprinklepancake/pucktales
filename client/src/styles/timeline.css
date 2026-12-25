@@ -1,0 +1,192 @@
+.tl__head .chips {
+  margin-top: 1rem;
+}
+
+/* The list is the stick: a dark shaft down the left edge, cards hanging off it. */
+.tl__list {
+  --shaft-x: calc(var(--pad) + 14px);
+  --shaft-w: 32px;
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--pad) 0 calc(var(--pad) + 64px);
+}
+
+.tl__list::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 110px;
+  left: var(--shaft-x);
+  width: var(--shaft-w);
+  border-radius: 6px 6px 0 0;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent 40%, rgba(0, 0, 0, 0.25)),
+    #121417;
+}
+
+.tl__knob {
+  position: relative;
+  height: 44px;
+}
+
+/* White tape wrapped around the knob end. */
+.tl__knob::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -53px;
+  width: calc(var(--shaft-w) + 6px);
+  height: 40px;
+  border-radius: 8px 8px 4px 4px;
+  background: repeating-linear-gradient(160deg, #fbfaf6 0 7px, #e7e2d6 7px 9px);
+}
+
+.tl__item {
+  position: relative;
+  padding: 0 0 1.4rem;
+}
+
+/* Connector from the shaft to the card. */
+.tl__item::before {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  left: -32px;
+  width: 26px;
+  height: 3px;
+  background: var(--ink);
+}
+
+.tl__tape {
+  position: absolute;
+  top: 0.95rem;
+  left: -56px;
+  width: calc(32px + 12px);
+  padding: 0.15rem 0;
+  text-align: center;
+  font-family: var(--f-ui);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: var(--tape);
+  transform: rotate(-4deg);
+  z-index: 1;
+}
+
+.tl__card {
+  background: var(--board);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem 1rem;
+  border-left-width: 8px;
+  transition: box-shadow 0.4s ease;
+}
+
+.tl__item--game .tl__card {
+  border-left-color: var(--blue);
+}
+
+.tl__item--leagues .tl__card {
+  border-left-color: var(--ink);
+}
+
+.tl__item--fans .tl__card {
+  border-left-color: var(--red);
+}
+
+.tl__item--firsts .tl__card {
+  border-left-color: var(--kick);
+}
+
+.tl__item.is-flash .tl__card {
+  box-shadow: 0 0 0 4px var(--kick);
+}
+
+.tl__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tl__year {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.tl__cat {
+  font-family: var(--f-ui);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.tl__title {
+  font-size: 1.55rem;
+  margin: 0.35rem 0 0.25rem;
+}
+
+.tl__date {
+  font-family: var(--f-ui);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 0.4rem;
+}
+
+.tl__body {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.tl__place {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-family: var(--f-ui);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--red);
+  text-decoration: none;
+}
+
+.tl__blade {
+  position: relative;
+  height: 110px;
+  margin-left: -64px;
+}
+
+.tl__blade svg {
+  width: 220px;
+  height: 90px;
+  margin-left: 0;
+}
+
+.tl__now {
+  position: absolute;
+  left: 160px;
+  top: 30px;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+@media (min-width: 900px) {
+  .tl__list {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-right: var(--pad);
+  }
+
+  .tl__item {
+    max-width: 680px;
+  }
+}

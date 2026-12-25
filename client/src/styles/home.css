@@ -1,0 +1,366 @@
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 2.2rem var(--pad) 2.5rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__title {
+  margin-bottom: 0.3em;
+}
+
+.hero__scribble {
+  position: relative;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+/* A rough marker underline, like someone drew on the whiteboard in the dressing room. */
+.hero__scribble::after {
+  content: '';
+  position: absolute;
+  left: -2%;
+  right: -4%;
+  bottom: -0.08em;
+  height: 0.16em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 40 3, 80 12, 120 6 S 180 4, 198 8' fill='none' stroke='%231f4e9e' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+
+/* Faceoff circle peeking in from the corner. */
+.hero__rink {
+  position: absolute;
+  right: -38vw;
+  top: 3rem;
+  width: 78vw;
+  height: 78vw;
+  pointer-events: none;
+}
+
+.hero__circle {
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--red);
+  border-radius: 50%;
+  opacity: 0.22;
+}
+
+.hero__circle::before,
+.hero__circle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 14%;
+  height: 4px;
+  background: var(--red);
+}
+
+.hero__circle::before {
+  left: -14%;
+  transform: translateY(-50%);
+}
+
+.hero__circle::after {
+  right: -14%;
+  transform: translateY(-50%);
+}
+
+.hero__dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9%;
+  height: 9%;
+  border-radius: 50%;
+  background: var(--red);
+  opacity: 0.25;
+  transform: translate(-50%, -50%);
+}
+
+.section--tight {
+  padding-top: 1.5rem;
+  padding-bottom: 0;
+}
+
+/* ---------- Scoreboard ---------- */
+.sb {
+  background: var(--ink);
+  color: #f4f4f4;
+  border-radius: var(--radius);
+  padding: 0.9rem 0 0.9rem 0.9rem;
+  box-shadow: inset 0 0 0 2px #000, 0 6px 0 -2px var(--kick);
+}
+
+.sb__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-right: 0.9rem;
+}
+
+.sb__title {
+  font-size: 1.35rem;
+  margin: 0 0 0.6rem;
+  color: var(--kick);
+  letter-spacing: 0.04em;
+}
+
+.sb__date {
+  font-family: var(--f-ui);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9aa0a8;
+}
+
+.sb__note {
+  font-family: var(--f-ui);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: #c4c8ce;
+  margin: 0 0.9rem 0.2rem 0;
+}
+
+.sb__strip {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.9rem 0.2rem 0;
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.sb__strip::-webkit-scrollbar {
+  display: none;
+}
+
+.sb__game {
+  flex: none;
+  width: 132px;
+  scroll-snap-align: start;
+  background: #1d2126;
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+  font-family: var(--f-ui);
+}
+
+.sb__game.is-live {
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+
+.sb__side {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 34px;
+}
+
+.sb__side img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.sb__nologo {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #2c3138;
+}
+
+.sb__abbr {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+}
+
+.sb__score {
+  margin-left: auto;
+  font-size: 1.5rem;
+  color: var(--kick);
+}
+
+.sb__status {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9aa0a8;
+}
+
+.is-live .sb__status {
+  color: #ff6b6b;
+}
+
+/* ---------- Tiles ---------- */
+.tiles {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.tile {
+  display: block;
+  text-decoration: none;
+  transition: transform 0.18s ease;
+}
+
+.tile:active {
+  transform: scale(0.985);
+}
+
+.tile h3 {
+  margin-bottom: 0.3rem;
+}
+
+.tile p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.tile__num {
+  position: absolute;
+  right: 0.9rem;
+  top: 0.4rem;
+  font-size: 2.6rem;
+  color: var(--ice-deep);
+  line-height: 1;
+}
+
+/* ---------- Story + banners ---------- */
+.split {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.story__title {
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  margin-top: 0.4rem;
+}
+
+.story__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--f-ui);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 2px solid var(--red);
+}
+
+/* Styled like the championship banners hanging from the rafters. */
+.banners {
+  background: var(--red);
+  color: #fff;
+  padding: 1.3rem 1.2rem 2.6rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 1.6rem), 0 100%);
+}
+
+.banners__title {
+  font-size: 2.2rem;
+  margin: 0;
+}
+
+.banners__sub {
+  font-family: var(--f-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.banners__list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.banners__list li {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.banners__rank {
+  opacity: 0.7;
+  font-size: 1.1rem;
+}
+
+.banners__team {
+  font-family: var(--f-ui);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
+}
+
+.banners__count {
+  font-size: 1.8rem;
+}
+
+.banners .story__link {
+  border-color: #fff;
+}
+
+@media (min-width: 640px) {
+  .tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero__rink {
+    right: -18vw;
+    width: 50vw;
+    height: 50vw;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding: 5rem var(--pad) 5rem;
+  }
+
+  .hero__inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  .hero__rink {
+    right: -6vw;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36vw;
+    height: 36vw;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .split {
+    grid-template-columns: 1.6fr 1fr;
+    align-items: start;
+  }
+
+  .sb__game {
+    width: 150px;
+  }
+}

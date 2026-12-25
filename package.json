@@ -1,29 +1,26 @@
 {
   "name": "pucktales",
-  "version": "1.0.0",
-  "description": "PuckTales a web-based platform that showcases the history and culture of hockey fans around the world. The website will allow users to explore the evolution of hockey through two primary sections: an interactive world map and a timeline shaped like a hockey stick. Each section will provide detailed information about key events, leagues, and fan traditions. The goal is to create an engaging, visually dynamic experience for users to discover the richness of hockey's history and fan culture.",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "PuckTales: hockey's history, places and fan culture, told through a world map of clubs, a 3D Stanley Cup, a stick-shaped timeline and a map game.",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "client": "cd client && npm start",
-    "server": "nodemon src/app.js",
-    "dev": "concurrently \"npm run server\" \"npm run client\""
+    "dev": "concurrently -n api,web -c blue,red \"npm run server\" \"npm run client\"",
+    "server": "nodemon --watch src src/app.js",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "NODE_ENV=production node src/app.js",
+    "postinstall": "npm --prefix client install"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
   "dependencies": {
-    "axios": "^1.7.7",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.20.0",
-    "leaflet": "^1.9.4",
-    "mongoose": "^8.6.1",
-    "react-leaflet": "^4.2.1",
-    "react-router-dom": "^6.26.2"
+    "express": "^5.1.0"
   },
   "devDependencies": {
-    "concurrently": "^9.0.1",
-    "nodemon": "^3.1.4",
-    "npm": "^10.8.3"
+    "concurrently": "^9.2.0",
+    "nodemon": "^3.1.10"
   }
 }
