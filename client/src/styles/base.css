@@ -57,6 +57,13 @@ canvas {
   max-width: 100%;
 }
 
+/* Leaflet draws pins and outlines on a canvas inside a zero-width pane, so the
+   max-width above would squash it to nothing. Leaflet's own CSS only covers svg and tiles. */
+.leaflet-container canvas {
+  max-width: none !important;
+  max-height: none !important;
+}
+
 a {
   color: inherit;
 }
