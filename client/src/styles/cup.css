@@ -1,0 +1,223 @@
+/* The Cup lives in a dark trophy case so the silver has something to reflect against. */
+.cup__stage-wrap {
+  position: relative;
+  color: #f1efe9;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 58%, #3a3f47 0%, #1b1e22 55%, #0d0f11 100%);
+  border-bottom: 4px solid var(--kick);
+  overflow: hidden;
+}
+
+.cup__intro {
+  position: relative;
+  z-index: 2;
+  padding: 1.6rem var(--pad) 0;
+}
+
+.cup__title {
+  font-size: clamp(2.4rem, 11vw, 4.8rem);
+  margin-bottom: 0.25em;
+}
+
+.cup__lede {
+  color: #c4c7cc;
+  font-size: 1rem;
+  max-width: 38ch;
+  margin: 0;
+}
+
+.cup__stage {
+  position: relative;
+  height: min(62vh, 560px);
+  min-height: 360px;
+  touch-action: pan-y; /* vertical swipes still scroll the page */
+  cursor: grab;
+}
+
+.cup__stage:active {
+  cursor: grabbing;
+}
+
+.cup__stage canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.cup__nogl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+  font-family: var(--f-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9aa0a8;
+}
+
+.cup__stage-actions {
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--pad) 1.2rem;
+}
+
+.cup__reset {
+  color: #f1efe9;
+  border-color: #f1efe9;
+  min-height: 40px;
+  font-size: 0.85rem;
+}
+
+.cup__panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.cup__lookup {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.cup__lookup input {
+  width: 6.5ch;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: 2rem;
+  padding: 0.1rem 0.4rem;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--board);
+  -moz-appearance: textfield;
+}
+
+.cup__lookup input::-webkit-outer-spin-button,
+.cup__lookup input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.cup__answer {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.engraving {
+  background: linear-gradient(180deg, #e9ebee, #cfd3d8);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.engraving__title {
+  font-size: 1.6rem;
+  margin: 0 0 0.6rem;
+}
+
+.engraving__title span {
+  color: var(--ink-soft);
+  font-size: 0.75em;
+}
+
+.engraving__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.engraving__list li {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  column-gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.engraving__list .num {
+  font-size: 1.3rem;
+}
+
+.engraving__team {
+  font-family: var(--f-ui);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.engraving__note {
+  grid-column: 2;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.engraving__list li.is-empty .engraving__team,
+.engraving__list li.is-blank .engraving__team {
+  color: var(--ink-faint);
+}
+
+.engraving__list li.is-hit {
+  background: var(--kick);
+}
+
+.cup__facts {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.cup__top {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+
+.cup__top li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--f-ui);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.cup__top .num {
+  font-size: 1.6rem;
+}
+
+@media (min-width: 900px) {
+  .cup__stage-wrap {
+    display: grid;
+    grid-template-columns: minmax(320px, 1fr) 1.4fr;
+    align-items: center;
+    min-height: 620px;
+  }
+
+  .cup__intro {
+    padding: 3rem 0 3rem var(--pad);
+  }
+
+  .cup__stage {
+    height: 620px;
+  }
+
+  .cup__stage-actions {
+    position: absolute;
+    right: var(--pad);
+    bottom: 1.2rem;
+    padding: 0;
+  }
+
+  .engraving__list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cup__facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
