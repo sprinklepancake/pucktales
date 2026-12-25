@@ -9,9 +9,9 @@ import { useStandings, standingsByAbbrev } from '../lib/api.js';
 import { Icon } from '../components/Icon.jsx';
 import '../styles/map.css';
 
-const TILE_URL = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-const TILE_ATTR =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+// OpenStreetMap's own tiles: free, no key. (CARTO started requiring a key for raster tiles in Sept 2026.)
+const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 // Flies the map to whatever is selected, leaving room for the bottom sheet on phones.
 function FlyTo({ target }) {
@@ -240,7 +240,7 @@ export default function MapPage() {
         preferCanvas
         zoomControl={false}
       >
-        <TileLayer url={TILE_URL} attribution={TILE_ATTR} subdomains="abcd" />
+        <TileLayer url={TILE_URL} attribution={TILE_ATTR} maxZoom={19} />
         {layer === 'clubs' &&
           visibleTeams.map((t) => {
             const isSel = selected?.kind === 'team' && selected.id === t.id;

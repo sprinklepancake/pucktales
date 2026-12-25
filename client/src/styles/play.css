@@ -8,7 +8,7 @@
 
 .play__map {
   flex: 1;
-  background: #dfe6ea;
+  background: #cfe0ea; /* open water */
   cursor: crosshair;
 }
 

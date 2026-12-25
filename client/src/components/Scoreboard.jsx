@@ -35,7 +35,7 @@ export default function Scoreboard() {
     <section className="sb" aria-labelledby="sb-title">
       <div className="sb__head">
         <h2 id="sb-title" className="sb__title">Tonight in the NHL</h2>
-        {data?.date && (
+        {data?.date && games.length > 0 && (
           <span className="sb__date">
             {fmtDay(data.date)}
           </span>

@@ -35,8 +35,8 @@ export default function Shell({ children }) {
         <footer className="footer">
           <div className="rink-rule" aria-hidden="true" />
           <p>
-            PuckTales started as an LAU capstone and keeps growing. Live NHL numbers come from the public NHL
-            web API. Map tiles &copy; OpenStreetMap contributors &amp; CARTO.
+            PuckTales is a personal project about hockey and the people who love it. Live NHL numbers come from
+            the public NHL web API. Map data &copy; OpenStreetMap contributors.
           </p>
           <p className="footer__small">Not affiliated with the NHL or any league or club.</p>
         </footer>
