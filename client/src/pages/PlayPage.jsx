@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { MapContainer, TileLayer, CircleMarker, Polyline, useMap, useMapEvents } from 'react-leaflet';
+import { MapContainer, GeoJSON, CircleMarker, Polyline, useMap, useMapEvents } from 'react-leaflet';
+import { feature } from 'topojson-client';
+import worldTopo from 'world-atlas/countries-50m.json';
 import 'leaflet/dist/leaflet.css';
 import { TEAMS } from '../data/teams.js';
 import { LEAGUE_BY_ID } from '../data/leagues.js';
@@ -7,10 +9,11 @@ import { distanceKm, fmtKm } from '../lib/geo.js';
 import { readJson, writeJson } from '../lib/storage.js';
 import '../styles/play.css';
 
-// No place names on this basemap, otherwise the game is just reading.
-const TILE_URL = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png';
-const TILE_ATTR =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+// The game map is drawn from bundled country outlines (Natural Earth via world-atlas):
+// no place names to read, no tile server, no API key.
+const COUNTRIES = feature(worldTopo, worldTopo.objects.countries);
+const LAND_STYLE = { color: '#b9b2a3', weight: 0.8, fillColor: '#fffdf8', fillOpacity: 1 };
+const ATTR = 'Country outlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a>';
 
 const ROUNDS = 5;
 const EUROPE = new Set(['shl', 'liiga', 'nl', 'del', 'elh', 'icehl', 'eihl', 'magnus', 'denmark', 'norway', 'slovakia', 'poland']);
@@ -136,8 +139,8 @@ export default function PlayPage() {
 
   return (
     <div className="play">
-      <MapContainer className="play__map" center={center} zoom={mode ? MODES[mode].zoom : 2} minZoom={2} maxZoom={9} worldCopyJump zoomControl={false}>
-        <TileLayer url={TILE_URL} attribution={TILE_ATTR} subdomains="abcd" />
+      <MapContainer className="play__map" center={center} zoom={mode ? MODES[mode].zoom : 2} minZoom={2} maxZoom={8} maxBounds={[[-75, -200], [85, 200]]} zoomControl={false} preferCanvas>
+        <GeoJSON data={COUNTRIES} style={LAND_STYLE} interactive={false} attribution={ATTR} />
         {mode && !done && <ClickToGuess enabled={!revealed} onGuess={setGuess} />}
         {mode && <Framer guess={guess} answer={team} revealed={revealed} mode={mode} />}
         {guess && !done && (

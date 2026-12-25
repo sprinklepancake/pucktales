@@ -333,3 +333,8 @@
     display: none;
   }
 }
+
+/* Calm OpenStreetMap's colours down so the league pins stand out. */
+.mapview__map .leaflet-tile-pane {
+  filter: saturate(0.5) contrast(0.95) brightness(1.03);
+}
